@@ -1,0 +1,2 @@
+# This folder is a desktop app; it must not be served to the web through Apache.
+Require all denied
