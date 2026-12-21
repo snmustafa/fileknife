@@ -1,6 +1,6 @@
 {
-  "_bilgi": "Giriş için uygulama kimlikleri. Nasıl alınacağı README.md > 'Google ve GitHub ile giriş' bölümünde. data/oauth.json dosyası varsa bu dosyanın yerine o kullanılır.",
-  "github_client_id": "",
-  "google_client_id": "",
+  "_info": "OAuth app ids for the optional sign-in. These are public ids, not secrets. The Google client secret is added at build time from the GOOGLE_CLIENT_SECRET repository secret (see .github/workflows/build.yml). A data/oauth.json file, if present, is used instead of this one.",
+  "github_client_id": "Ov23liQVuuwLL7kqulEv",
+  "google_client_id": "819385662407-lv69khuldbtsjf80ahsns7fb5bfprigk.apps.googleusercontent.com",
   "google_client_secret": ""
 }
