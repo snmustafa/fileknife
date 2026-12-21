@@ -16,15 +16,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Bağımlılıklar
+      - name: Dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt pyinstaller pytest httpx
-      - name: Testler
+      - name: Tests
         run: python -m pytest tests -q
-      - name: Exe derle
+      - name: Build exe
         run: pyinstaller --noconfirm fileknife.spec
-      - name: Çalışıyor mu? (sunucu)
+      - name: Does it start? (server)
         shell: pwsh
         run: |
           $p = Start-Process dist\FileKnife\FileKnife.exe -ArgumentList "--server" -PassThru
@@ -34,7 +34,7 @@ jobs:
             try { $r = Invoke-RestMethod http://localhost:8000/api/ping; if ($r.app -eq "fileknife") { $ok = $true; break } } catch {}
           }
           Stop-Process $p -Force
-          if (-not $ok) { Get-Content dist\FileKnife\data\sunucu.log -ErrorAction SilentlyContinue; exit 1 }
+          if (-not $ok) { Get-Content dist\FileKnife\data\server.log -ErrorAction SilentlyContinue; exit 1 }
           Remove-Item dist\FileKnife\data -Recurse -Force -ErrorAction SilentlyContinue
       - name: Zip
         shell: pwsh
@@ -43,7 +43,7 @@ jobs:
         with:
           name: FileKnife-windows
           path: dist/FileKnife-windows.zip
-      - name: Sürüme ekle
+      - name: Attach to release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
