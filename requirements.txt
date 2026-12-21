@@ -50,3 +50,5 @@ fonttools>=4.47
 brotli>=1.1
 # Windows: exact Word/Excel to PDF conversion
 pywin32>=306; sys_platform == "win32"
+# Native app window (Microsoft WebView2, built into Windows 10/11)
+pywebview>=5.0; sys_platform == "win32"

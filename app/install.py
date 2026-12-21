@@ -51,7 +51,8 @@ def input_extensions() -> list[str]:
     return sorted(exts)
 
 
-def shortcuts(create: bool = True) -> str:
+def shortcuts(create: bool = True, app_links: bool = True) -> str:
+    """Desktop + Start menu shortcuts (app_links) and the Send To entry. The installer makes its own app links."""
     target, args = runtime.target_and_args("desktop")
     tool_target, tool = runtime.target_and_args("panel")
     legacy = ", ".join(_q(n) for n in LEGACY_LINKS)
@@ -60,6 +61,10 @@ foreach ($dir in @([Environment]::GetFolderPath('Desktop'), [Environment]::GetFo
   foreach ($n in @({legacy})) {{ $p = Join-Path $dir $n; if (Test-Path $p) {{ Remove-Item $p -Force }} }}
 }}
 """
+    desc = _q('Convert & edit files: PDF, images, video, audio, barcodes')
+    app_lines = (f"Make (Join-Path ([Environment]::GetFolderPath('Desktop')) {_q(APP_NAME + '.lnk')}) {_q(target)} {_q(args)} {desc}\n"
+                 f"Make (Join-Path ([Environment]::GetFolderPath('Programs')) {_q(APP_NAME + '.lnk')}) {_q(target)} {_q(args)} {desc}\n"
+                 ) if app_links else ""
     if create:
         script = cleanup + f"""
 $ws = New-Object -ComObject WScript.Shell
@@ -67,9 +72,7 @@ function Make($path, $target, $arguments, $desc) {{
   $l = $ws.CreateShortcut($path); $l.TargetPath = $target; $l.Arguments = $arguments
   $l.WorkingDirectory = {_q(runtime.HOME)}; $l.IconLocation = {_q(str(ICON) + ',0')}; $l.Description = $desc; $l.Save()
 }}
-Make (Join-Path ([Environment]::GetFolderPath('Desktop')) {_q(APP_NAME + '.lnk')}) {_q(target)} {_q(args)} {_q('Dosya dönüştür ve düzenle: PDF, görsel, video, ses, barkod')}
-Make (Join-Path ([Environment]::GetFolderPath('Programs')) {_q(APP_NAME + '.lnk')}) {_q(target)} {_q(args)} {_q('Dosya dönüştür ve düzenle: PDF, görsel, video, ses, barkod')}
-Make (Join-Path ([Environment]::GetFolderPath('SendTo')) {_q(VERB_TEXT + '.lnk')}) {_q(tool_target)} {_q(tool)} {_q('Seçili dosyaları FileKnife ile dönüştür')}
+{app_lines}Make (Join-Path ([Environment]::GetFolderPath('SendTo')) {_q(VERB_TEXT + '.lnk')}) {_q(tool_target)} {_q(tool)} {_q('Seçili dosyaları FileKnife ile dönüştür')}
 """
     else:
         script = cleanup + f"""
@@ -201,13 +204,13 @@ def status() -> dict:
             "shift_click": sc.enabled() and startup_entry_exists(), "listener": sc.is_running()}
 
 
-def install(shift_only: bool = False, context: bool = False, shift_click_on: bool = True) -> str:
+def install(shift_only: bool = False, context: bool = False, shift_click_on: bool = True, app_links: bool = True) -> str:
     if context:
         n = context_menu(True, shift_only)
     else:
         context_menu(False)
         n = 0
-    shortcuts(True)
+    shortcuts(True, app_links)
     parts = ["Kısayollar oluşturuldu."]
     if context:
         parts.append(f"{n} dosya türü için sağ tık menüsü eklendi.")

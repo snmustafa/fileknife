@@ -23,7 +23,7 @@ from .core import history, registry, utils
 from .core.jobs import manager, make_ref, resolve_ref, Job
 from .core.utils import BASE, DATA, UPLOADS, ToolError
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 STATIC = BASE / "static"
 SETTINGS_FILE = DATA / "settings.json"
 DEFAULT_SETTINGS = {"retention_days": 7, "lang": "en"}
@@ -594,11 +594,22 @@ async def api_logout(request: Request):
     return ok()
 
 
+# Set by app.desktop when the panel runs inside its own native window (pywebview).
+NATIVE = {"window": None, "base": ""}
+
+
 @app.post("/api/system/quit")
 async def api_quit(request: Request):
-    """Shuts the panel down completely."""
+    """Shuts the app down completely."""
     def later():
         time.sleep(0.4)
+        win = NATIVE["window"]
+        if win is not None:
+            try:
+                win.destroy()
+                return
+            except Exception:
+                pass
         os._exit(0)
     threading.Thread(target=later, daemon=True).start()
     return ok()
@@ -606,11 +617,42 @@ async def api_quit(request: Request):
 
 @app.post("/api/system/restart")
 async def api_restart(request: Request):
-    """Restarts the server (the start.bat loop starts it again)."""
+    """Restarts the app (native window: starts a new instance; start.bat: its loop starts the server again)."""
     def later():
         time.sleep(0.5)
+        if NATIVE["window"] is not None:
+            from .runtime import command
+            subprocess.Popen(command("desktop", "--restart"), cwd=str(BASE))
+            try:
+                NATIVE["window"].destroy()
+                return
+            except Exception:
+                os._exit(0)
         os._exit(3)
     threading.Thread(target=later, daemon=True).start()
+    return ok()
+
+
+@app.post("/api/app/show")
+async def api_app_show(request: Request):
+    """Brings the native window to the front, optionally at a page (used when a second instance is started)."""
+    b = await body_json(request)
+    win = NATIVE["window"]
+    if win is None:
+        return err("No app window.", 404)
+    path = str(b.get("path") or "")
+    try:
+        if path.startswith("/"):
+            win.load_url(NATIVE["base"] + path)
+        win.restore()
+        win.show()
+        try:
+            win.on_top = True
+            win.on_top = False
+        except Exception:
+            pass
+    except Exception as e:
+        return err(e)
     return ok()
 
 

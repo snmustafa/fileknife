@@ -23,17 +23,17 @@ Everything runs locally on your computer; your files never leave your machine.
 
 ## Download (Windows)
 
-1. Download `FileKnife-windows.zip` from the [latest release](../../releases/latest).
-2. Extract it to any folder you can write to (for example `Documents\FileKnife`) and run `FileKnife.exe`.
+1. Download **`FileKnife-Setup.exe`** from the [latest release](../../releases/latest) and run it.
+2. That's it: FileKnife opens in its own window, and Shift + click works in File Explorer.
 
-On first launch FileKnife creates a desktop shortcut and turns on Shift + click. No Python needed.
-Your data is kept in the `data` folder next to the exe.
+The installer needs no admin rights. It adds FileKnife to the Start menu (and, if you want, the desktop and the
+right-click menu) and can be removed from **Settings → Apps** like any other program.
+Your data is kept in `%LOCALAPPDATA%\FileKnife`.
 
-| Command | What it does |
-|---|---|
-| `FileKnife.exe` | Opens the app |
-| `FileKnife.exe --install --context-menu` | Shortcuts + Shift + click + right-click menu |
-| `FileKnife.exe --uninstall` | Removes shortcuts, Shift + click and the right-click menu |
+Prefer no installation? Use **`FileKnife-portable.zip`**: extract it anywhere and run `FileKnife.exe`
+(data stays next to the exe).
+
+FileKnife uses Microsoft WebView2 for its window, which is built into Windows 10 and 11.
 
 ## Tools
 
@@ -60,8 +60,7 @@ Requirements: Windows 10/11 and **Python 3.10–3.14** (3.12 recommended, with "
 2. Next time, use the **FileKnife** desktop shortcut. `start.bat` runs the panel with a console, which helps with troubleshooting.
 3. `uninstall.bat` removes the shortcuts, Shift + click and the right-click menu; then you can delete the folder.
 
-The panel runs at **http://localhost:8000** and only listens on `127.0.0.1`. It also opens in its own window
-(Microsoft Edge or Chrome app mode).
+The app opens in its own window (pywebview + Microsoft WebView2).
 
 ### Optional modules
 Install with `extra_modules.bat` or from **Settings → Install** in the panel:
@@ -87,8 +86,10 @@ FFmpeg comes with the `imageio-ffmpeg` package; no separate install is needed.
 ## Build the exe yourself
 
 Run **`build_exe.bat`** (after `install.bat`). The result is `dist\FileKnife\FileKnife.exe` and
-`dist\FileKnife-windows.zip`. The same build runs on GitHub Actions for every published release
-(`.github/workflows/build.yml`), and the zip is attached to the release.
+`dist\FileKnife-windows.zip`. With [Inno Setup 6](https://jrsoftware.org/isinfo.php) installed,
+`iscc installer.iss` also builds `dist\FileKnife-Setup.exe`.
+GitHub Actions builds both the installer and the portable zip for every published release
+(`.github/workflows/build.yml`) and attaches them to the release.
 
 ## Sign-in (optional)
 
@@ -140,9 +141,10 @@ fileknife/
 ├─ shift_click.pyw      ← Shift + click listener (starts with Windows)
 ├─ context_menu.pyw     ← right-click / Send To "Convert with FileKnife"
 ├─ fileknife.spec       ← PyInstaller build config
+├─ installer.iss        ← Inno Setup installer (FileKnife-Setup.exe)
 ├─ app/
 │  ├─ main.py           ← FastAPI server and API
-│  ├─ desktop.py        ← desktop app (window + server management)
+│  ├─ desktop.py        ← desktop app (native window + embedded server)
 │  ├─ shell.py          ← conversion panel (shared by Shift + click and right-click)
 │  ├─ shift_click.py    ← Shift + click detection in File Explorer
 │  ├─ install.py        ← shortcuts, startup entry, right-click registration
@@ -158,8 +160,8 @@ fileknife/
 
 ## Security
 
-The server only listens on `127.0.0.1` and only accepts action requests coming from the panel's own page, so other
-websites cannot send commands to it in the background. The `.htaccess` file blocks web access to the folder even if it
+The app's internal server is part of the app window: it only listens on `127.0.0.1` and only accepts action requests
+from the app's own page, so other websites cannot send commands to it in the background. The `.htaccess` file blocks web access to the folder even if it
 sits inside a WAMP/Apache `www` directory.
 
 ## Troubleshooting
@@ -167,11 +169,11 @@ sits inside a WAMP/Apache `www` directory.
 - **Shift + click doesn't open the panel**: Settings → *Use with File Explorer* should say "Listener running"; if not,
   turn the switch off and on. Problems are logged to `data\shift_click.log`. The panel only opens on files in the file
   list (not on the Windows 11 *Home* page).
-- **The app doesn't open**: check `data\app.log` and `data\server.log`, or run `start.bat` to see the console.
+- **The app doesn't open**: check `app.log` in `%LOCALAPPDATA%\FileKnife` (or `data\` when running from source).
 - **"Python was not found"**: reinstall Python with "Add to PATH".
 - **A tool says a component is missing**: Settings → **Install**, then **Restart**.
 - **YouTube download fails**: Settings → yt-dlp → **Update**.
-- **Port 8000 is in use**: `set ARAC_PORT=8010` and run `start.bat` from the same console.
+- **Port 8000 is in use** (only when running `start.bat` from source): `set ARAC_PORT=8010` and run `start.bat` from the same console.
 - **Copied to another computer**: don't copy `.venv` and `data`; `start.bat` recreates a broken `.venv` automatically.
 
 ## Support

@@ -973,7 +973,7 @@ async function viewSystem(v) {
       <div class="row"><button class="btn sm" id="openData">${icon('open')} Aç</button><button class="btn sm" id="clean">${icon('trash')} Geçici dosyaları temizle</button></div></div>
     <div class="card pad"><h3>Otomatik temizlik</h3><p class="muted" style="font-size:13px;margin:0 0 8px">Belirtilen günden eski yüklemeler ve çıktılar panel açılışında silinir.</p>
       <div class="row"><select class="in" id="ret" style="max-width:200px">${[[1, '1 gün'], [3, '3 gün'], [7, '7 gün'], [30, '30 gün'], [90, '90 gün'], [0, 'Asla silme']].map(([k, l]) => `<option value="${k}" ${+d.settings.retention_days === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
-    <div class="card pad"><h3>Sunucu</h3><p class="muted" style="font-size:13px;margin:0 0 8px">Yeni modül kurduktan sonra paneli yeniden başlatın.</p><div class="row"><button class="btn sm" id="restart">${icon('rotate')} Yeniden başlat</button><button class="btn sm danger" id="quit">${icon('stop')} Paneli kapat</button></div></div>
+    <div class="card pad"><h3>Uygulama</h3><p class="muted" style="font-size:13px;margin:0 0 8px">Yeni modül kurduktan sonra paneli yeniden başlatın.</p><div class="row"><button class="btn sm" id="restart">${icon('rotate')} Yeniden başlat</button><button class="btn sm danger" id="quit">${icon('stop')} Paneli kapat</button></div></div>
     <div class="card pad" id="integ"><h3>Gezgin ile kullanım</h3><p class="muted" style="font-size:13px;margin:0">Yükleniyor…</p></div></div>`;
   for (const [title, f] of groups) {
     const list = d.deps.filter(f);

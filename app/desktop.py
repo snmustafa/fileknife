@@ -1,14 +1,17 @@
 """FileKnife desktop app.
 
-The desktop shortcut runs this file without a console (pythonw):
-  1. starts the panel server in the background if it isn't running (and handles restart requests),
-  2. opens the panel in its own window instead of a browser tab (Microsoft Edge "app window"),
-  3. stops the server when the window closes.
+The desktop shortcut / FileKnife.exe runs this:
+  1. starts the panel server inside this process (on a free local port, never shown to the user),
+  2. opens the panel in its own native window (pywebview + Microsoft WebView2, built into Windows 10/11),
+  3. stops everything when the window closes.
+
+If a FileKnife window is already open, a second start just brings that window to the front (and passes on files).
+Without pywebview / WebView2, it falls back to a separate server process and an Edge/Chrome app window.
 
 Usage:
-  pythonw -m app.desktop                 -> open the panel
-  pythonw -m app.desktop --ac "#/t/pdf_merge"
-  pythonw -m app.desktop --ice file1 file2   -> open with the files loaded into the Universal Converter
+  pythonw -m app.desktop                       -> open the app
+  pythonw -m app.desktop --ac "#/t/pdf_merge"  -> open at a page
+  pythonw -m app.desktop --ice file1 file2     -> open with the files loaded into the Universal Converter
 """
 from __future__ import annotations
 
@@ -31,8 +34,23 @@ from app import runtime  # noqa: E402
 DATA = runtime.DATA
 DATA.mkdir(parents=True, exist_ok=True)
 LOG = DATA / "app.log"
-PORT = int(os.environ.get("ARAC_PORT", "8000"))
-URL = f"http://localhost:{PORT}"
+PORT_FILE = DATA / "port.txt"
+
+
+def _saved_port() -> int:
+    try:
+        return int(PORT_FILE.read_text().strip())
+    except Exception:
+        return int(os.environ.get("ARAC_PORT", "8000"))
+
+
+PORT = _saved_port()
+URL = f"http://127.0.0.1:{PORT}"
+
+
+def _set_port(port: int):
+    global PORT, URL
+    PORT, URL = port, f"http://127.0.0.1:{port}"
 IS_WIN = os.name == "nt"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if IS_WIN else 0
 
@@ -151,6 +169,118 @@ def open_window(path: str = "/"):
     return subprocess.Popen(args)
 
 
+# ---------------------------------------------------------------- native window (default)
+def _free_port() -> int:
+    import socket
+    for p in (8765, 8766, 8767, 0):
+        with socket.socket() as so:
+            try:
+                so.bind(("127.0.0.1", p))
+                return so.getsockname()[1]
+            except OSError:
+                continue
+    return 0
+
+
+class EmbeddedServer:
+    """The panel server running in a thread of this process."""
+
+    def __init__(self):
+        import uvicorn
+        from app.main import app
+        self.port = _free_port()
+        self.server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=self.port, log_level="warning",
+                                                    timeout_keep_alive=30, lifespan="off"))
+        self.server.install_signal_handlers = lambda: None
+        self.thread = threading.Thread(target=self.server.run, daemon=True)
+
+    def start(self, timeout: float = 60) -> bool:
+        self.thread.start()
+        end = time.time() + timeout
+        while time.time() < end:
+            if self.server.started:
+                return True
+            if not self.thread.is_alive():
+                return False
+            time.sleep(0.05)
+        return False
+
+    def stop(self):
+        self.server.should_exit = True
+        self.thread.join(timeout=5)
+
+
+def _webview():
+    try:
+        import webview
+        return webview
+    except Exception as e:
+        log(f"pywebview kullanılamıyor: {e}")
+        return None
+
+
+def _forward_to_running(path: str, files: list[str]) -> bool:
+    """If a FileKnife window is already open, hand the request to it."""
+    if not alive():
+        return False
+    try:
+        if files:
+            r = api("/api/local/import", {"paths": files}, timeout=120)
+            path = f"/#/t/convert?ice={r['id']}"
+        api("/api/app/show", {"path": path if path != "/" else ""}, timeout=5)
+        return True
+    except Exception as e:
+        log(f"Açık pencereye iletilemedi: {e}")
+        return False
+
+
+def run_native(webview, path: str, files: list[str]) -> int:
+    srv = EmbeddedServer()
+    if not srv.start():
+        _fatal("FileKnife başlatılamadı. Ayrıntılar: " + str(DATA / "app.log"))
+        return 1
+    _set_port(srv.port)
+    PORT_FILE.write_text(str(srv.port), encoding="utf-8")
+    from app import main as server_main
+    server_main.NATIVE["base"] = URL
+    _first_run_setup()
+    _ensure_shift_listener()
+    if files:
+        try:
+            r = api("/api/local/import", {"paths": files}, timeout=120)
+            path = f"/#/t/convert?ice={r['id']}"
+        except Exception as e:
+            log(f"Dosya aktarılamadı: {e}")
+    try:
+        webview.settings["ALLOW_DOWNLOADS"] = True
+        webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True
+    except Exception:
+        pass
+    win = webview.create_window("FileKnife", URL + path, width=1360, height=880, min_size=(900, 600),
+                                background_color="#EBEDE8", text_select=True)
+    server_main.NATIVE["window"] = win
+    storage = DATA / "webview"
+    storage.mkdir(parents=True, exist_ok=True)
+    kw = {"private_mode": False, "storage_path": str(storage)}
+    if IS_WIN:
+        kw["gui"] = "edgechromium"
+        icon = runtime.RES / "static" / "app.ico"
+        if icon.exists():
+            kw["icon"] = str(icon)
+    try:
+        webview.start(**kw)
+    except TypeError:                       # older pywebview without icon/storage options
+        kw.pop("icon", None)
+        webview.start(**kw)
+    server_main.NATIVE["window"] = None
+    try:
+        PORT_FILE.unlink()
+    except OSError:
+        pass
+    srv.stop()
+    return 0
+
+
 def main(argv: list[str]) -> int:
     path = "/"
     files = []
@@ -158,6 +288,28 @@ def main(argv: list[str]) -> int:
         path = "/" + argv[argv.index("--ac") + 1].lstrip("/")
     if "--ice" in argv:
         files = [a for a in argv[argv.index("--ice") + 1:] if not a.startswith("--")]
+    if "--restart" in argv:                 # wait for the old window to close
+        for _ in range(40):
+            if not alive():
+                break
+            time.sleep(0.25)
+    elif _forward_to_running(path, files):
+        return 0
+    wv = _webview() if os.environ.get("FILEKNIFE_BROWSER_WINDOW") != "1" else None
+    if wv is not None:
+        try:
+            return run_native(wv, path, files)
+        except Exception:
+            import traceback
+            log("Yerel pencere açılamadı, tarayıcı penceresine geçiliyor:\n" + traceback.format_exc())
+            if alive():
+                return 1
+    return run_browser_window(path, files)
+
+
+def run_browser_window(path: str, files: list[str]) -> int:
+    """Fallback: separate server process + Edge/Chrome app window."""
+    _set_port(int(os.environ.get("ARAC_PORT", "8000")))
     sup = None
     if not alive():
         sup = ServerSupervisor()

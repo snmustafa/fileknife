@@ -16,7 +16,24 @@ IS_WIN = os.name == "nt"
 RES = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
 # Writable app folder: next to the exe in the exe, the project folder in source
 HOME = Path(sys.executable).resolve().parent if FROZEN else Path(__file__).resolve().parents[1]
-DATA = Path(os.environ.get("FILEKNIFE_DATA") or (HOME / "data"))
+
+
+def _data_dir() -> Path:
+    """Writable data folder.
+
+    Source: <project>/data. Installed exe: %LOCALAPPDATA%\\FileKnife (Program Files is not writable).
+    Portable exe (a file named portable.txt next to FileKnife.exe): <exe folder>/data.
+    """
+    if os.environ.get("FILEKNIFE_DATA"):
+        return Path(os.environ["FILEKNIFE_DATA"])
+    if FROZEN and IS_WIN and not (HOME / "portable.txt").exists():
+        base = os.environ.get("LOCALAPPDATA")
+        if base:
+            return Path(base) / "FileKnife"
+    return HOME / "data"
+
+
+DATA = _data_dir()
 
 # Command names (exe) <-> module / script (source)
 _MODES = {

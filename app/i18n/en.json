@@ -638,7 +638,7 @@
 "Panel v2.{0} · Python {1}.{2} · {3} araç · Linux-{4}.{5}-fc-v3140-x86_{6}-with-glibc2.{7}": "Panel v2.{0} · Python {1}.{2} · {3} tools · Linux-{4}.{5}-fc-v3140-x86_{6}-with-glibc2.{7}",
 "Panel yeniden açılamadı. start.bat ile tekrar başlatın.": "The panel could not restart. Start it again with start.bat.",
 "Panel yeniden başlatılıyor…": "Restarting the panel…",
-"Paneli kapat": "Shut down panel",
+"Paneli kapat": "Close app",
 "Panoya kopyalandı": "Copied to clipboard",
 "Paylaşım görseli URL'si (1200x630)": "Share image URL (1200x630)",
 "Portekizce": "Portuguese",
@@ -920,7 +920,7 @@
 "Yazıya dök": "Transcribe",
 "Yeni arşiv şifresi (isteğe bağlı)": "New archive password (optional)",
 "Yeni metin": "New text",
-"Yeni modül kurduktan sonra paneli yeniden başlatın.": "Restart the panel after installing a new module.",
+"Yeni modül kurduktan sonra paneli yeniden başlatın.": "Restart the app after installing a new module.",
 "Yeni sütun adı": "New column name",
 "Yeni sütuna": "To a new column",
 "Yeni uzantı (isteğe bağlı)": "New extension (optional)",
@@ -1246,6 +1246,7 @@
 "Veri": "Data",
 "Yok": "None",
 "ay": "months",
-"mil": "mile"
+"mil": "mile",
+"Uygulama": "App"
 }
 }

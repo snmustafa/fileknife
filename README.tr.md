@@ -2,17 +2,23 @@
 
 [English](README.md)
 
-Dosya dönüştür ve düzenle. İsviçre çakısı gibi çok amaçlı, **tamamen bilgisayarınızda çalışan** web araç paneli.
-PDF, görsel, video, ses, QR/barkod, Excel/CSV, yazılım, SEO, dosya yönetimi ve dönüştürme araçları tek panelde.
+Dosya dönüştür ve düzenle. İsviçre çakısı gibi çok amaçlı, **tamamen bilgisayarınızda çalışan** Windows programı.
+PDF, görsel, video, ses, QR/barkod, Excel/CSV, yazılım, SEO, dosya yönetimi ve dönüştürme araçları tek pencerede.
 
-- Adres: **http://localhost:8000**
-- Teknoloji: Python (FastAPI) + HTML/CSS/JavaScript
-- Dosyalarınız bilgisayarınızdan çıkmaz (`data/` klasöründe tutulur). Sunucu yalnızca `127.0.0.1` adresini dinler; ağdaki diğer cihazlar erişemez.
-- Hesap / giriş gerekmez.
+- Dosyalarınız bilgisayarınızdan çıkmaz. Hesap / giriş gerekmez.
+- Teknoloji: Python (FastAPI + pywebview) + HTML/CSS/JavaScript; pencere Microsoft WebView2 ile açılır (Windows 10/11'de hazır gelir).
+
+## İndir ve kur (önerilen)
+1. [Son sürüm](../../releases/latest) sayfasından **`FileKnife-Setup.exe`** dosyasını indirip çalıştırın.
+2. Hepsi bu: FileKnife kendi penceresinde açılır, Gezgin'de Shift + tık çalışır.
+
+Kurulum yönetici izni istemez; Başlat menüsüne (isterseniz masaüstüne ve sağ tık menüsüne) ekler ve
+**Ayarlar → Uygulamalar** bölümünden diğer programlar gibi kaldırılır. Verileriniz `%LOCALAPPDATA%\FileKnife` klasöründe tutulur.
+Kurulum istemiyorsanız **`FileKnife-portable.zip`** dosyasını açıp `FileKnife.exe`'yi çalıştırın (veriler exe'nin yanında kalır).
 
 ---
 
-## Kurulum (Windows masaüstü uygulaması)
+## Kaynak koddan kurulum (geliştiriciler için)
 
 1. **Python 3.12** kurun → https://www.python.org/downloads/windows/
    Kurulum ekranında **"Add python.exe to PATH"** kutusunu işaretleyin. (3.10 – 3.14 arası çalışır; 3.12 önerilir.)
@@ -26,11 +32,7 @@ PDF, görsel, video, ses, QR/barkod, Excel/CSV, yazılım, SEO, dosya yönetimi 
    (konsol penceresi görünmez); pencereyi kapatınca arka plandaki sunucu da kapanır.
 
 Yönetici izni gerekmez. Kaldırmak için **`uninstall.bat`** (kısayolları, Shift + tık dinleyicisini ve sağ tık menüsünü siler), sonra klasörü silebilirsiniz.
-Uygulama penceresi için bilgisayarda Microsoft Edge (Windows 10/11'de hazır gelir) veya Google Chrome bulunmalıdır;
-ikisi de yoksa panel varsayılan tarayıcıda açılır.
-
-> `start.bat` eski yöntemdir: paneli konsol penceresiyle başlatıp tarayıcıda açar (sorun giderme için kullanışlıdır).
-> Adres yine **http://localhost:8000**'dir.
+> `start.bat` paneli konsol penceresiyle başlatır (sorun giderme için kullanışlıdır).
 
 ### Shift + tık ile dönüştürme paneli
 Gezginde veya masaüstünde **Shift tuşunu basılı tutup bir dosyaya tıklayın**. İmlecin yanında dönüştürme paneli açılır:
@@ -139,16 +141,16 @@ Girişin çalışması için uygulama kimlikleri bir kez oluşturulup `app/oauth
 
 ## Exe oluşturma (Windows)
 Kaynak koddan tek klasörlük bir `FileKnife.exe` üretmek için **`build_exe.bat`** dosyasına çift tıklayın
-(önce `install.bat` ile kurulum yapılmış olmalı). Sonuç: `dist\FileKnife\FileKnife.exe` ve dağıtım için
-`dist\FileKnife-windows.zip`.
+(önce `install.bat` ile kurulum yapılmış olmalı). Sonuç: `dist\FileKnife\FileKnife.exe` ve `dist\FileKnife-windows.zip`.
+[Inno Setup 6](https://jrsoftware.org/isinfo.php) kuruluysa `iscc installer.iss` komutu `dist\FileKnife-Setup.exe` kurulum dosyasını üretir.
+GitHub'da her yayınlanan sürümde kurulum dosyası ve taşınabilir zip otomatik derlenip sürüme eklenir.
 
-Exe sürümünde Python gerekmez. İlk açılışta masaüstü kısayolunu ve Shift + tık özelliğini kendiliğinden kurar;
-veriler exe'nin yanındaki `data` klasöründe tutulur. Komutlar:
+Exe sürümünde Python gerekmez. Komutlar:
 
 | Komut | Ne yapar |
 |---|---|
 | `FileKnife.exe` | Uygulamayı açar |
-| `FileKnife.exe --install --sag-tik` | Kısayollar + Shift + tık + sağ tık menüsü |
+| `FileKnife.exe --install --context-menu` | Kısayollar + Shift + tık + sağ tık menüsü |
 | `FileKnife.exe --uninstall` | Hepsini kaldırır |
 
 Ek yapay zekâ modülleri (rembg, whisper, Argos) exe sürümüne panelden kurulamaz; bunlar için kaynak koddan kurulum gerekir.

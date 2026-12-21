@@ -26,7 +26,10 @@ datas = [(os.path.join(ROOT, "static"), "static"),
          (os.path.join(ROOT, "app", "oauth.json"), "app")]
 binaries = []
 # FFmpeg ships inside imageio-ffmpeg; fonts, templates and certificates are data files of the libraries.
-for pkg in ("imageio_ffmpeg", "reportlab", "docx", "pptx", "certifi", "segno", "pdf2docx", "svglib", "fontTools", "yt_dlp", "pypdfium2_raw", "pymupdf"):
+if IS_WIN:
+    # native window: pywebview + WebView2 (via pythonnet)
+    hidden += collect_submodules("webview.platforms") + ["clr", "clr_loader", "pythonnet"]
+for pkg in ("webview", "imageio_ffmpeg", "reportlab", "docx", "pptx", "certifi", "segno", "pdf2docx", "svglib", "fontTools", "yt_dlp", "pypdfium2_raw", "pymupdf"):
     try:
         datas += collect_data_files(pkg)
         binaries += collect_dynamic_libs(pkg)

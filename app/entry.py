@@ -4,7 +4,8 @@
   FileKnife.exe --server             -> server only (http://localhost:8000)
   FileKnife.exe --panel file...      -> conversion panel (right-click / Send To menu)
   FileKnife.exe --shift              -> Shift + click listener
-  FileKnife.exe --install [--context-menu] [--shift]   -> shortcuts, Shift + click and optional right-click menu
+  FileKnife.exe --install [--context-menu] [--shift] [--no-shortcuts] [--quiet]
+                                     -> shortcuts, Shift + click and optional right-click menu
   FileKnife.exe --uninstall          -> removes everything
 """
 from __future__ import annotations
@@ -51,7 +52,10 @@ def main() -> int:
         from app import install
         try:
             if mode == "--install":
-                msg = install.install("--shift" in rest, context=bool({"--context-menu", "--sag-tik"} & set(rest)))
+                msg = install.install("--shift" in rest, context=bool({"--context-menu", "--sag-tik"} & set(rest)),
+                                      app_links="--no-shortcuts" not in rest)
+                runtime.DATA.mkdir(parents=True, exist_ok=True)
+                (runtime.DATA / "kurulum.ok").write_text("installer", encoding="utf-8")   # skip first-run setup
             else:
                 msg = install.uninstall()
         except Exception as e:  # noqa: BLE001
