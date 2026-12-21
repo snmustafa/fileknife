@@ -1,235 +1,147 @@
-# FileKnife (Türkçe)
+<p align="center">
+  <img src="static/icon-256.png" width="112" alt="FileKnife logosu" />
+</p>
 
-[English](README.md)
+<h1 align="center">FileKnife — Dosya Dönüştür ve Düzenle</h1>
 
-Dosya dönüştür ve düzenle. İsviçre çakısı gibi çok amaçlı, **tamamen bilgisayarınızda çalışan** Windows programı.
-PDF, görsel, video, ses, QR/barkod, Excel/CSV, yazılım, SEO, dosya yönetimi ve dönüştürme araçları tek pencerede.
+<p align="center">
+  <b>Dosyalarınız için İsviçre çakısı.</b><br/>
+  Windows için 219 çevrimdışı araç, tek küçük programda.<br/>
+  PDF · Görsel · Video · Ses · QR ve Barkod · Excel/CSV · Yazılım · SEO
+</p>
 
-- Dosyalarınız bilgisayarınızdan çıkmaz. Hesap / giriş gerekmez.
-- Teknoloji: Python (FastAPI + pywebview) + HTML/CSS/JavaScript; pencere Microsoft WebView2 ile açılır (Windows 10/11'de hazır gelir).
+<p align="center">
+  <a href="../../releases/latest"><b>⬇ FileKnife-Setup.exe indir</b></a> ·
+  <a href="#kurulum">Kurulum</a> ·
+  <a href="#kullanım">Kullanım</a> ·
+  <a href="#kaynak-koddan-derleme">Kaynak koddan derleme</a> ·
+  <a href="README.md">English</a>
+</p>
 
-## İndir ve kur (önerilen)
-1. [Son sürüm](../../releases/latest) sayfasından **`FileKnife-Setup.exe`** dosyasını indirip çalıştırın.
-2. Hepsi bu: FileKnife kendi penceresinde açılır, Gezgin'de Shift + tık çalışır.
-
-Kurulum yönetici izni istemez; Başlat menüsüne (isterseniz masaüstüne ve sağ tık menüsüne) ekler ve
-**Ayarlar → Uygulamalar** bölümünden diğer programlar gibi kaldırılır. Verileriniz `%LOCALAPPDATA%\FileKnife` klasöründe tutulur.
-Kurulum istemiyorsanız **`FileKnife-portable.zip`** dosyasını açıp `FileKnife.exe`'yi çalıştırın (veriler exe'nin yanında kalır).
-
----
-
-## Kaynak koddan kurulum (geliştiriciler için)
-
-1. **Python 3.12** kurun → https://www.python.org/downloads/windows/
-   Kurulum ekranında **"Add python.exe to PATH"** kutusunu işaretleyin. (3.10 – 3.14 arası çalışır; 3.12 önerilir.)
-2. **`install.bat`** dosyasına çift tıklayın. Kurulum:
-   - sanal ortamı (`.venv`) oluşturur ve kütüphaneleri internetten kurar (ilk seferde birkaç dakika),
-   - **masaüstüne ve Başlat menüsüne "FileKnife"** kısayolunu ekler,
-   - **Shift + tık** dinleyicisini kurar (Windows açılışında arka planda başlar) ve **Gönder → FileKnife ile Dönüştür** seçeneğini ekler,
-   - isterseniz sağ tık menüsüne **"FileKnife ile Dönüştür"** seçeneğini de ekler,
-   - uygulamayı açar.
-3. Sonraki kullanımlarda masaüstündeki **FileKnife** simgesine tıklamanız yeterli. Uygulama kendi penceresinde açılır
-   (konsol penceresi görünmez); pencereyi kapatınca arka plandaki sunucu da kapanır.
-
-Yönetici izni gerekmez. Kaldırmak için **`uninstall.bat`** (kısayolları, Shift + tık dinleyicisini ve sağ tık menüsünü siler), sonra klasörü silebilirsiniz.
-> `start.bat` paneli konsol penceresiyle başlatır (sorun giderme için kullanışlıdır).
-
-### Shift + tık ile dönüştürme paneli
-Gezginde veya masaüstünde **Shift tuşunu basılı tutup bir dosyaya tıklayın**. İmlecin yanında dönüştürme paneli açılır:
-
-- Üstte dosyanın türü, adı ve boyutu; altında dosyanın dönüşebileceği formatlar.
-- Bir formata tıklayın (veya ok tuşlarıyla seçip **Enter**). Yeni dosya **orijinalin yanına** kaydedilir
-  (aynı ad varsa `(2)` eklenir). Birden çok sayfa/dosya çıkan dönüşümlerde (ör. PDF → JPG) dosyanın yanında bir klasör açılır.
-- Klavyeden format adı yazarak süzebilirsiniz (`pd` → PDF). **Esc** önce aramayı temizler, sonra paneli kapatır.
-- Dönüşüm bitince **Klasörde göster**, **Aç** veya **Başka format** seçebilirsiniz; boyut farkı da gösterilir.
-- **Panelde aç** dosyaları uygulamanın **Evrensel Dönüştürücü** sayfasına aktarır (tüm seçenekler ve ayarlar).
-- Birden çok dosya için: dosyaları seçin, sonra Shift basılıyken seçili dosyalardan birine tıklayın.
-  Tek dosyaya Shift + tıklarsanız yalnızca o dosya açılır; Gezgin'in aralık seçimi geri alınır.
-- Klasörlere, desteklenmeyen dosya türlerine ve dosya listesi dışındaki tıklamalara dokunulmaz.
-- Panel Windows'un açık/koyu temasına uyar.
-
-Aç/kapat: panelde **Ayarlar → Gezgin ile kullanım**. Aynı yerden sağ tık menüsünü de ekleyebilirsiniz
-(Windows 11'de klasik menü için Shift + sağ tık). Dinleyicinin günlüğü `data\shift_click.log` dosyasındadır.
-
-### İsteğe bağlı ek modüller
-`extra_modules.bat` ile (veya panelde **Ayarlar → Kur** butonlarıyla) kurulur:
-
-| Modül | Ne işe yarar | Boyut |
-|---|---|---|
-| rembg | Görselden arka plan kaldırma (yapay zekâ) | ~200 MB + model |
-| faster-whisper | Ses/videodaki konuşmayı yazıya dökme, SRT altyazı | ~300 MB + model |
-| Argos Translate | İnternetsiz çeviri | ~1-2 GB |
-| vtracer | Daha kaliteli PNG/JPG → SVG vektörleştirme | küçük |
-
-Modeller ilk kullanımda **bir kez** indirilir, sonra internetsiz çalışır.
-
-### Harici programlar (ücretsiz, isteğe bağlı)
-
-| Program | Gerektiği yer | İndirme |
-|---|---|---|
-| **Tesseract OCR** | OCR (görsel/PDF'ten metin), aranabilir PDF. Kurulumda *Turkish* dil paketini işaretleyin. | https://github.com/UB-Mannheim/tesseract/wiki |
-| **LibreOffice** veya **Microsoft Office** | Word/Excel/PowerPoint → PDF birebir düzen; DOC/ODT/RTF/PPT dönüşümleri. Yoksa DOCX/XLSX için dahili basit dönüştürücü kullanılır. | https://tr.libreoffice.org/indir/ |
-| **7-Zip** veya **WinRAR** | RAR arşivlerini açma | https://www.7-zip.org/ |
-| **Calibre** | MOBI / AZW3 / FB2 e-kitap dönüşümleri (EPUB ↔ PDF/Word için gerekmez) | https://calibre-ebook.com/download_windows |
-
-FFmpeg (video/ses) ayrıca kurulmaz; `imageio-ffmpeg` paketiyle otomatik gelir.
-
-### İnternet gerektiren özellikler (açıkça işaretlidir)
-- **YouTube / video indirme** (yt-dlp) — yalnızca indirme hakkınız olan içerikler için.
-- **Çevrimiçi çeviri** (Google) — çevrimdışı alternatif: Argos Translate.
-- **Sayfa SEO analizi** ve **sitemap için site tarama** — URL listesinden sitemap çevrimdışıdır.
-- Paket / yapay zekâ modeli **ilk kurulumu**.
-
-Diğer tüm işlemler internet olmadan çalışır.
+<p align="center">
+  <a href="https://buymeacoffee.com/snmustafa"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" /></a>
+</p>
 
 ---
 
-## Araçlar
+<p align="center">
+  <img src="docs/home.png" alt="FileKnife ana ekranı" width="100%" />
+</p>
 
-| Kategori | Araçlar |
+## FileKnife nedir?
+
+FileKnife, neredeyse her dosyayı dönüştürüp düzenleyen ücretsiz ve açık kaynak bir Windows programıdır. HEIC fotoğrafı JPG'ye, PDF'i Word'e, videoyu MP3'e, tabloyu CSV'ye çevirin; görsel sıkıştırın, PDF birleştirin, QR kod ve barkod üretin — hiçbir siteye dosya yüklemeden.
+
+- **Herhangi bir dosyaya Shift + tık** yapın, imlecin yanında küçük bir dönüştürme paneli açılır. Formatı seçin; yeni dosya orijinalin yanına kaydedilir.
+- **Çevrimdışı çalışır** – her şey bilgisayarınızda olur, dosyalarınız dışarı çıkmaz. İnternet gereken birkaç araç (video indirme, çevrimiçi çeviri, SEO sayfa analizi) açıkça belirtilir.
+- **Tek kurulum dosyası** – `FileKnife-Setup.exe`'yi indirip çalıştırın. Yönetici izni, Python veya ek adım gerekmez.
+- **Hesap gerekmez** – tüm araçlar giriş yapmadan çalışır. Giriş isteğe bağlıdır ve yalnızca profilinizi gösterir.
+- **English / Türkçe** – dili EN / TR düğmesinden veya Ayarlar'dan anında değiştirin.
+
+## Özellikler
+
+| Bölüm | Ne yapar |
 |---|---|
-| **Dönüştürücüler** | Evrensel Dönüştürücü (94 format, 900+ dönüşüm yolu) + 130 hazır kısayol: WEBP→PNG, JFIF→PNG, HEIC→JPG/PNG/PDF, PNG→SVG, SVG→PNG, MOV→MP4, MP4→MP3, MP3→OGG, MP4/MOV/WEBM→GIF, GIF→MP4, GIF↔APNG, PDF↔EPUB, DOCX↔PDF, XML↔JSON, XLSX↔CSV, YAML/TOML, TTF→WOFF2, SRT↔VTT, RAR→ZIP… |
-| **PDF** | Birleştir, böl, sıkıştır, PDF→Word, Word→PDF, PDF→Excel, Excel→PDF, PDF→JPG/PNG, JPG→PDF, OCR, çeviri, şifrele, şifre kaldır, görsel sayfa düzenleyici (sürükle-sırala/döndür/sil/boş sayfa), döndür, sayfa numarası, filigran, metin çıkar, görselleri çıkar |
-| **Görsel** | JPG/PNG/WEBP/AVIF/BMP/TIFF/GIF/ICO dönüştür, TinyPNG tarzı sıkıştırma, boyutlandır, arka plan kaldır, kalite iyileştir/2x-4x büyüt, döndür/aynala/oran kırp, logo/yazı filigranı, EXIF bilgisi, animasyon dönüştür, görsellerden GIF |
-| **Video** | YouTube/video indir, dönüştür (MP4, MKV, MOV, WEBM, AVI, WMV…), sıkıştır (hedef MB), kes, birleştir, GIF/WEBP/APNG oluştur, döndür/hız/sessiz, kare yakala, altyazı dönüştür/kaydır, medya bilgisi |
-| **Ses** | Format dönüştür, MP3 kes (fade), birleştir (crossfade), gürültü azalt/temizle, ses seviyesi/hız/ton, konuşmayı metne çevir (TXT/SRT/VTT) |
-| **QR ve Barkod** | QR (URL, Wi-Fi, vCard, WhatsApp, e-posta, SMS, konum; renkli, logolu), EAN-13, EAN-8, UPC-A, Code128, Data Matrix, toplu üretim, Excel'den barkod + A4 etiket sayfası PDF, EAN kontrol hanesi / sıralı EAN üretimi |
-| **Excel / CSV** | Birleştir, veri temizle, toplu fiyat düzenle (zam/indirim/KDV/yuvarlama ,90 ,99), KDV & yüzde hesaplama, böl, iki tabloyu karşılaştır |
-| **Yazılım** | JSON & XML düzenleyici (ağaç görünümü), HTML/CSS/JS canlı düzenleyici, regex test, Base64, hash (MD5/SHA/CRC32/HMAC), UUID (v4/v7), şifre üretici, CSS/JS/HTML/SQL biçimlendir-küçült, metin dönüştürücü, metin karşılaştır |
-| **SEO / Web** | Meta etiket oluşturucu (Google önizlemeli), sitemap.xml, robots.txt, UTM'li QR link, HTML temizleyici, URL araçları (slug, encode/decode, UTM), sayfa SEO analizi, anahtar kelime yoğunluğu |
-| **Dosya Yönetimi** | ZIP/RAR/7Z/TAR açma (şifreli), ZIP/7Z oluşturma (AES-256 şifre), arşiv dönüştürme, toplu isim değiştirme (klasörde, önizleme + geri al), dosya karşılaştırma, kopya dosya bulucu |
-| **Ekstra** | OCR, metin/belge çevirisi, birim dönüştürücü (tork, basınç, yakıt dahil), renk kodları (HEX/RGB/HSL/CMYK, WCAG kontrast), zaman/tarih dönüştürücü, seri numarası üretici |
+| **Shift + tık paneli** | Gezgin'de Shift basılıyken bir dosyaya tıklayın: panel dosyanın türünü, boyutunu ve dönüşebileceği tüm formatları gösterir. Formata tıklayın (veya yazıp Enter'a basın). Bitince boyut farkını, *Aç*, *Klasörde göster* ve *Başka format* seçeneklerini gösterir. Birden çok dosyayla da çalışır. |
+| **Evrensel Dönüştürücü** | 90+ format, 900+ dönüşüm yolu — HEIC→JPG, PDF↔Word, MOV→MP4, MP4→MP3, XLSX↔CSV, XML↔JSON, TTF→WOFF2, SRT↔VTT, RAR→ZIP ve daha fazlası; ayrıca 130 tek tık kısayol. |
+| **PDF** | Birleştir, böl, sıkıştır, PDF↔Word, PDF↔Excel, PDF↔JPG/PNG, OCR, çeviri, şifrele / şifre kaldır, görsel sayfa düzenleyici, döndür, sayfa numarası, filigran, metin ve görsel çıkar. |
+| **Görsel** | Dönüştür (JPG/PNG/WEBP/AVIF/BMP/TIFF/GIF/ICO), TinyPNG tarzı sıkıştırma, boyutlandır, arka plan sil, 2×/4× büyüt, orana göre kırp, filigran, EXIF bilgisi, görsellerden GIF. |
+| **Video** | İndir, dönüştür, hedef boyuta sıkıştır, kes, birleştir, GIF/WEBP yap, döndür / hızlandır / sessize al, kare yakala, altyazı dönüştür veya kaydır. |
+| **Ses** | Dönüştür, geçişli kes, crossfade ile birleştir, gürültü azalt, ses / hız / ton, konuşmayı yazıya çevir (TXT/SRT/VTT). |
+| **QR ve Barkod** | URL, Wi-Fi, vCard, WhatsApp, e-posta, konum için QR (renk ve logo); EAN-13/8, UPC-A, Code128, Data Matrix; Excel'den toplu üretim ve A4 etiket sayfası. |
+| **Excel / CSV** | Birleştir, temizle, toplu fiyat düzenleme (artış, indirim, KDV, yuvarlama), böl, iki tabloyu karşılaştır. |
+| **Yazılım** | Ağaç görünümlü JSON / XML editörü, canlı HTML/CSS/JS editörü, regex test, Base64, hash, UUID, şifre üretici, güzelleştir / küçült, metin karşılaştırma. |
+| **SEO / Web** | Google önizlemeli meta etiket, sitemap.xml, robots.txt, UTM link, URL araçları, sayfa SEO analizi, anahtar kelime yoğunluğu. |
+| **Dosya** | ZIP/RAR/7Z/TAR aç (şifreli de), AES-256 ile ZIP/7Z oluştur, önizlemeli ve geri alınabilir toplu yeniden adlandırma, kopya dosya bulucu, dosya karşılaştırma. |
+| **İş akışı** | Toplu işlem, sürükle-bırak, Ctrl+V ile yapıştır, önce/sonra boyut, hepsini ZIP indir, kaydedilebilir araç zincirleri, iş geçmişi, açık ve koyu tema. |
 
-### Panel özellikleri
-- **Dil**: varsayılan İngilizce. Üst çubuktaki **EN / TR** düğmesinden veya **Ayarlar → Dil / Language** kartından Türkçeye geçilir; dönüştürme penceresi de aynı dili kullanır. Çeviriler `app/i18n/en.json` dosyasındadır.
-- Sol menüde kategoriler, üstte anlık araç arama (**Ctrl+K**). Aramaya `xml json`, `heic pdf` gibi iki format yazınca doğrudan dönüşüm önerilir.
-- **Favoriler** (☆) ve **son kullanılanlar**
-- **Sürükle-bırak** ve **Ctrl+V** ile dosya ekleme; dosyalar seçildiği anda arka planda yüklenir
-- **Toplu işlem**: araçların çoğu birden fazla dosyayı tek seferde işler
-- **İlerleme çubuğu** (yükleme + işlem yüzdesi), iptal butonu
-- **Öncesi / sonrası boyut karşılaştırması** (dosya başına ve toplam)
-- **Tek tıkla indirme**, çoklu sonuçta **ZIP** olarak indirme, **Klasörde Aç**
-- **Karanlık / aydınlık tema**
-- **İşlem geçmişi** (eski çıktıları yeniden indirme)
-- **Zincirleme işlem**: birden çok aracı sırayla çalıştırma, zincirleri kaydetme; ayrıca her sonuçta "Sonucu başka araçla işle"
-- Ana sayfada **akıllı dosya bırakma**: dosyayı bırakın, uygun araçlar ve dönüşümler listelensin
-- **Ayarlar**: eksik bileşenleri gösterir, tek tıkla kurar, paneli yeniden başlatır, otomatik temizlik ayarı
+## Ekran görüntüleri
 
----
-
-## Hakkımda ve isteğe bağlı giriş
-Sol menüdeki **Hakkımda** sayfasında geliştirici bilgileri, Buy Me a Coffee, GitHub, Instagram ve e-posta bağlantıları var.
-Bu bilgiler `app/about.json` dosyasından okunur; değiştirmek için yalnızca o dosyayı düzenleyin.
-
-Giriş zorunlu değildir. GitHub veya Google ile giriş yapan kullanıcının adı ve fotoğrafı panelde görünür;
-GitHub Sponsors üzerinden destek olanlara **Destekçi** rozeti verilir. Erişim anahtarı saklanmaz, yalnızca profil
-bilgisi `data/account.json` dosyasına yazılır. Çıkış yapınca silinir.
-
-Girişin çalışması için uygulama kimlikleri bir kez oluşturulup `app/oauth.json` dosyasına yazılır:
-
-**GitHub** → https://github.com/settings/developers → *New OAuth App*
-- Application name: `FileKnife`, Homepage URL: GitHub sayfanız, Authorization callback URL: `http://127.0.0.1:8000`
-- Oluşturduktan sonra **Enable Device Flow** kutusunu işaretleyin.
-- *Client ID* değerini `github_client_id` alanına yazın. (Client secret gerekmez.)
-
-**Google** → https://console.cloud.google.com/ → yeni proje → *APIs & Services*
-- *OAuth consent screen*: User type **External**, uygulama adı `FileKnife`, kapsamlar `openid`, `email`, `profile`.
-  Herkese açmak için *Publish app* deyin (test modunda yalnızca eklediğiniz test kullanıcıları girebilir).
-- *Credentials → Create credentials → OAuth client ID → Application type: Desktop app*.
-- *Client ID* ve *Client secret* değerlerini `google_client_id` ve `google_client_secret` alanlarına yazın.
-  Masaüstü uygulamalarında bu değerler gizli sayılmaz; Google bu tür istemcilerde güvenliği PKCE ile sağlar.
-
-## Exe oluşturma (Windows)
-Kaynak koddan tek klasörlük bir `FileKnife.exe` üretmek için **`build_exe.bat`** dosyasına çift tıklayın
-(önce `install.bat` ile kurulum yapılmış olmalı). Sonuç: `dist\FileKnife\FileKnife.exe` ve `dist\FileKnife-windows.zip`.
-[Inno Setup 6](https://jrsoftware.org/isinfo.php) kuruluysa `iscc installer.iss` komutu `dist\FileKnife-Setup.exe` kurulum dosyasını üretir.
-GitHub'da her yayınlanan sürümde kurulum dosyası ve taşınabilir zip otomatik derlenip sürüme eklenir.
-
-Exe sürümünde Python gerekmez. Komutlar:
-
-| Komut | Ne yapar |
+| Shift + tık paneli | Araç sayfası |
 |---|---|
-| `FileKnife.exe` | Uygulamayı açar |
-| `FileKnife.exe --install --context-menu` | Kısayollar + Shift + tık + sağ tık menüsü |
-| `FileKnife.exe --uninstall` | Hepsini kaldırır |
+| <img src="docs/panel.png" alt="Shift + tık dönüştürme paneli" /> | <img src="docs/tool.png" alt="Araç sayfası" /> |
+| **Koyu tema** | **Ana ekran** |
+| <img src="docs/home-dark.png" alt="Koyu temada ana ekran" /> | <img src="docs/home.png" alt="Ana ekran" /> |
 
-Ek yapay zekâ modülleri (rembg, whisper, Argos) exe sürümüne panelden kurulamaz; bunlar için kaynak koddan kurulum gerekir.
+## Kurulum
 
-## GitHub'a yükleme
-- `.venv`, `data`, `build`, `dist` klasörleri `.gitignore` ile dışarıda bırakılır; exe'yi depoya değil **Releases** bölümüne yükleyin.
-- Depoda `v` ile başlayan bir etiket (ör. `v2.0.0`) yayınlandığında `.github/workflows/build.yml` Windows'ta exe'yi derleyip
-  sürüme `FileKnife-windows.zip` olarak ekler. *Actions* sekmesinden elle de çalıştırılabilir.
+1. [Son sürüm](../../releases/latest) sayfasından **`FileKnife-Setup.exe`**'yi indirin.
+2. **Çalıştırın.** Yönetici izni gerekmez — FileKnife yalnızca sizin kullanıcınıza kurulur.
+3. **SmartScreen uyarısı mı çıktı?** *"Windows bilgisayarınızı korudu"* yazarsa **Ek bilgi → Yine de çalıştır**'a tıklayın. Kurulum dosyası henüz dijital imzalı olmadığı için görünür.
+4. **Bu kadar.** Kurulum:
+   - FileKnife'ı Başlat menüsüne ekler (işaretlerseniz masaüstüne ve sağ tık menüsüne de),
+   - Gezgin'de **Shift + tık**'ı açar; Windows açılışında sessizce başlar,
+   - FileKnife'ı kendi penceresinde açar.
 
-## Yeni araç eklemek (modüler yapı)
+**Gereksinim:** Windows 10 veya 11 (64 bit). Pencere, Windows 10/11'de hazır gelen Microsoft WebView2'yi kullanır.
 
-`app/tools/` klasörüne yeni bir `.py` dosyası koyun. Panel açılışta otomatik yükler; form, menü, arama, geçmiş ve zincirleme kendiliğinden çalışır.
+> **Kurulum istemiyor musunuz?** `FileKnife-portable.zip`'i indirip istediğiniz yere açın ve `FileKnife.exe`'yi çalıştırın. Veriler exe'nin yanında kalır.
 
-```python
-# app/tools/benim_araclarim.py
-from ..core.registry import P, tool
+## Kullanım
 
-@tool(id="buyuk_harf_dosya", name="Metin Dosyasını Büyük Harf Yap", category="extra",
-      files="multi", accept=".txt", desc="TXT dosyalarındaki metni büyük harfe çevirir.",
-      params=[P("tr", "Türkçe kurallarını kullan", "checkbox", default=True)])
-def buyuk_harf(ctx):
-    for i, f in ctx.iter(ctx.files, "Çevriliyor"):      # ilerleme otomatik
-        metin = f.read_text(encoding="utf-8")
-        if ctx.p["tr"]:
-            metin = metin.replace("i", "İ").replace("ı", "I")
-        ctx.out(f"{f.stem}_BUYUK.txt", src=f).write_text(metin.upper(), encoding="utf-8")
+### Shift + tık
+Gezgin'de veya masaüstünde **Shift'e basılı tutup bir dosyaya tıklayın**. Dönüştürme paneli imlecin yanında açılır.
+- Bir formata tıklayın ya da ok tuşları ve **Enter**'ı kullanın. Yazarak süzün (`pd` → PDF). **Esc** önce aramayı temizler, sonra paneli kapatır.
+- Yeni dosya **orijinalin yanına** kaydedilir (aynı ad varsa `(2)` eklenir). Çok dosya üreten dönüşümlerde (ör. PDF → JPG) bir klasör açılır.
+- **Panelde aç** dosyaları tüm seçenekleriyle Evrensel Dönüştürücü sayfasına aktarır.
+- Birden çok dosya için: önce seçin, sonra seçili dosyalardan birine Shift + tıklayın.
+
+### Uygulama penceresi
+Başlat menüsünden **FileKnife**'ı açın. Üstten araç arayın veya soldaki kategorilere göz atın. Dosyaları araca bırakın, ayarları seçin ve **Başlat**'a basın. Sonuçları tek tek veya ZIP olarak indirebilir, doğrudan başka bir araca aktarabilirsiniz.
+
+### Ayarlar
+| Ayar | Ne yapar |
+|---|---|
+| **Dil** | English / Türkçe, anında uygulanır. Tema (açık / koyu) üst çubuktan değiştirilir. |
+| **Gezgin ile kullanım** | Shift + tık ve sağ tık menüsünü açıp kapatır, dinleyicinin çalışıp çalışmadığını gösterir. |
+| **Otomatik temizlik** | Dönüştürülen dosyaların uygulamada kaç gün tutulacağı. |
+| **Veri klasörü** | FileKnife'ın ayarları, geçmişi ve kayıtları sakladığı yer. |
+| **Uygulama** | FileKnife'ı yeniden başlatır veya kapatır. |
+
+### Giriş (isteğe bağlı)
+**Hakkımda** sayfasında **GitHub ile giriş** veya **Google ile giriş**'i seçin. Adınız ve fotoğrafınız uygulamada görünür; GitHub Sponsors destekçileri **Destekçi** rozeti alır. Başka hiçbir şey değişmez: tüm araçlar hesapsız da aynı çalışır ve dosyalarınız hiçbir yere gönderilmez. Yalnızca açık profiliniz `%LOCALAPPDATA%\FileKnife\account.json` içine kaydedilir; çıkış yapınca silinir. Ayrıntılar: [gizlilik politikası](PRIVACY.md).
+
+### Sık sorulanlar
+- **Shift + tık paneli açmıyor.** Ayarlar → *Gezgin ile kullanım* bölümünde "Dinleyici çalışıyor" yazmalı; yazmıyorsa anahtarı kapatıp açın. Panel dosya listesindeki dosyalarda açılır (Windows 11 *Giriş* sayfasında değil).
+- **Bir araç bileşen eksik diyor.** Bazı araçlar ücretsiz dış programlar kullanır: OCR için [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki), birebir Office → PDF için [LibreOffice](https://www.libreoffice.org/download/), RAR için [7-Zip](https://www.7-zip.org/), MOBI/AZW3 için [Calibre](https://calibre-ebook.com/download_windows). FFmpeg zaten dahildir.
+- **Antivirüs uyardı.** Yeni ve imzasız programlar bazen yanlış alarm verir. Kaynak kodun tamamı bu depoda; inceleyip kendiniz derleyebilirsiniz.
+- **Ayarlar ve kayıtlar nerede?** `%LOCALAPPDATA%\FileKnife` içinde. Sorun bildirirken oradaki `.log` dosyalarını ekleyin.
+
+### Kaldırma
+**Windows Ayarlar → Uygulamalar**'da **FileKnife**'ı bulup **Kaldır**'a tıklayın. Shift + tık ve sağ tık menüsü de kaldırılır. Ayarlarınızı da silmek için `%LOCALAPPDATA%\FileKnife` klasörünü silebilirsiniz.
+
+## Kaynak koddan derleme
+
+Windows 10/11 ve **Python 3.10–3.14** gerekir (3.12 önerilir; *Add python.exe to PATH* işaretli olsun):
+
+```bat
+git clone https://github.com/snmustafa/fileknife.git
+cd fileknife
+install.bat
 ```
 
-- `ctx.files` girdi dosyaları, `ctx.p` form değerleri, `ctx.out(ad)` çıktı yolu, `ctx.progress(%, mesaj)` ilerleme, `ctx.text` / `ctx.html` ekranda gösterilecek sonuç.
-- Parametre türleri: `text, textarea, number, int, range, select, checkbox, color, password, column (Excel sütunu), sheet, file`.
-- `show_if={"alan": ["değer"]}` ile alanları koşullu gösterebilirsiniz.
-- `requires=[...]` ile gereken bileşenleri belirtirseniz panel eksikse kullanıcıyı uyarır.
+`install.bat` sanal ortamı oluşturur, paketleri kurar, kısayolları ekler, Shift + tık'ı açar ve uygulamayı başlatır. `build_exe.bat` `dist\FileKnife\FileKnife.exe`'yi üretir; [Inno Setup 6](https://jrsoftware.org/isinfo.php) kuruluysa `iscc installer.iss` `dist\FileKnife-Setup.exe`'yi üretir. GitHub Actions her yayınlanan sürüm için kurulum dosyasını ve taşınabilir zip'i derler. Testler: `python -m pytest tests`.
 
-Yeni dönüşüm formatı eklemek için `app/tools/convert_hub.py` içindeki format listelerine ve `convert_one()` fonksiyonuna bakın.
+İsteğe bağlı yapay zekâ modülleri (arka plan silme, konuşmayı yazıya çevirme, çevrimdışı çeviri) kaynak koddan çalışırken `extra_modules.bat` ile eklenebilir. Yeni araç eklemek ve proje yapısı için [İngilizce README](README.md#adding-a-tool)'ye bakın.
 
-## Klasör yapısı
+## Katkı
 
-```
-arac-paneli/
-├─ install.bat               ← ilk kurulum (kısayollar + sağ tık menüsü)
-├─ uninstall.bat            ← kısayolları ve sağ tık menüsünü kaldırır
-├─ start.bat            ← konsollu başlatma (sorun giderme)
-├─ shift_click.pyw         ← Shift + tık dinleyicisi (Windows açılışında başlar)
-├─ context_menu.pyw           ← sağ tık / Gönder "FileKnife ile Dönüştür"
-├─ extra_modules.bat       ← isteğe bağlı yapay zekâ modülleri
-├─ setup_deps.py            ← bağımlılık kurulumu (otomatik)
-├─ requirements.txt
-├─ tests/               ← otomatik testler (python -m pytest tests)
-├─ build_exe.bat      ← FileKnife.exe derler (dist\\FileKnife)
-├─ fileknife.spec       ← exe derleme ayarı (PyInstaller)
-├─ app/
-│  ├─ main.py            ← FastAPI sunucusu ve API
-│  ├─ desktop.py         ← masaüstü uygulaması (pencere + sunucu yönetimi)
-│  ├─ shell.py           ← dönüştürme paneli (Shift + tık ve sağ tık ortak)
-│  ├─ shift_click.py     ← Gezgin'de Shift + tık algılama
-│  ├─ install.py         ← kısayollar, açılış kaydı ve sağ tık kaydı
-│  ├─ core/              ← araç kaydı, iş kuyruğu, geçmiş, yardımcılar
-│  └─ tools/             ← araç modülleri (pdf, image, media, barcode, excel, dev, seo, file, extra, convert_hub)
-├─ static/               ← arayüz (index.html, app.css, app.js, widgets.js, icons.js, fonts/ Inter yazı tipi — OFL lisanslı)
-└─ data/                 ← yüklemeler, çıktılar, geçmiş (otomatik oluşur)
-```
+Hata buldunuz veya bir fikriniz mi var? Bir [issue](../../issues) açın. Pull request'ler memnuniyetle karşılanır. Hata bildirirken `%LOCALAPPDATA%\FileKnife` içindeki `.log` dosyalarını eklemek çok yardımcı olur.
 
-## Başka bilgisayara kurma
-Klasörü kopyalarken **`.venv`** ve **`data`** klasörlerini kopyalamayın (`.venv` o bilgisayardaki Python'a bağlıdır).
-Kopyalasanız bile `start.bat` bozuk sanal ortamı algılayıp otomatik yeniden oluşturur. Yeni bilgisayarda Python kurulu olmalıdır.
+## Lisans
 
-## Güvenlik
-Sunucu yalnızca `127.0.0.1` adresini dinler ve yalnızca panelin kendi sayfasından gelen işlem isteklerini kabul eder;
-başka bir web sitesi arka planda panele komut gönderemez. Klasördeki `.htaccess`, klasör WAMP/Apache `www` içinde dursa bile
-dosyalara web üzerinden erişilmesini engeller.
+FileKnife [MIT Lisansı](LICENSE) ile yayınlanır.
 
-## Sorun giderme
-- **"...pythoncore-3.xx-64\\python.exe: Sistem belirtilen yolu bulamıyor"**: Klasör başka bilgisayardan `.venv` ile birlikte kopyalanmış. `.venv` klasörünü silin ve `start.bat`'ı tekrar çalıştırın (güncel start.bat bunu kendisi yapar).
-- **Uygulama açılmıyor**: `data\app.log` ve `data\server.log` dosyalarına bakın; `start.bat` ile açıp konsoldaki hatayı görebilirsiniz.
-- **Shift + tık panel açmıyor**: Ayarlar → Gezgin ile kullanım bölümünde "Dinleyici çalışıyor" yazmalı; yazmıyorsa kutuyu kapatıp açın. Sorunlar `data\shift_click.log` dosyasına yazılır. Panel yalnızca dosya listesindeki dosyalarda açılır (Win 11 "Giriş" sayfasında açılmaz).
-- **Sağ tık menüsünde çıkmıyor**: Windows 11'de Shift + sağ tık kullanın; yine yoksa Ayarlar → Gezgin ile kullanım → Sağ tık menüsüne de ekle. Sorunlar `data\panel.log` dosyasına yazılır.
-- **"Python bulunamadı"**: Python'u "Add to PATH" seçeneğiyle yeniden kurun.
-- **Bir araç "eksik bileşen" diyor**: Ayarlar sayfasında **Kur** butonuna basın, ardından **Paneli yeniden başlat**.
-- **Kurulumu baştan yapmak**: `.venv` klasörünü silip `start.bat`'ı çalıştırın (veya `extra_modules.bat` → 6).
-- **YouTube indirme hata veriyor**: Ayarlar → yt-dlp **Güncelle**.
-- **Port 8000 dolu**: `set ARAC_PORT=8010` yazıp `start.bat`'ı aynı pencereden çalıştırın.
-- **Disk doluyor**: Ayarlar → otomatik temizlik süresini ayarlayın veya geçmişi temizleyin.
+## Destek
+
+FileKnife ücretsiz ve açık kaynaktır. İşinize yarıyorsa geliştirilmesine destek olabilirsiniz:
+
+<a href="https://buymeacoffee.com/snmustafa"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" /></a>
+
+## Geliştirici
+
+**Mustafa** — FileKnife'ı, bir dosyayı dönüştürmek için rastgele bir siteye yüklemek zorunda kalmayın diye yaptım; yeni projeler üzerinde çalışmaya devam ediyorum.
+
+- GitHub: [@snmustafa](https://github.com/snmustafa)
+- Instagram: [@snmustafa01](https://instagram.com/snmustafa01)
+- Bir proje fikriniz mi var? Birlikte yapalım: **mustafagehan01@gmail.com**
