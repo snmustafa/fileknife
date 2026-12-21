@@ -11,15 +11,25 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇ FileKnife-Setup.exe indir</b></a> ·
-  <a href="#kurulum">Kurulum</a> ·
-  <a href="#kullanım">Kullanım</a> ·
-  <a href="#kaynak-koddan-derleme">Kaynak koddan derleme</a> ·
-  <a href="README.md">English</a>
+<a href="../../releases/latest">Sürümler</a> ·
+<a href="#kurulum">Kurulum</a> ·
+<a href="#kullanım">Kullanım</a> ·
+<a href="#kaynak-koddan-derleme">Kaynak koddan derleme</a> ·
+<a href="README.md">English</a>
 </p>
 
 <p align="center">
-  <a href="https://buymeacoffee.com/snmustafa"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" /></a>
+<a href="https://github.com/snmustafa/fileknife/releases/latest/download/FileKnife-Setup.exe"><img src="https://img.shields.io/badge/%C4%B0ndir-FileKnife--Setup.exe-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="FileKnife-Setup.exe indir" /></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/snmustafa/fileknife/releases/latest"><img src="https://img.shields.io/github/v/release/snmustafa/fileknife?style=flat-square&label=version&color=2ea44f" alt="Latest release" /></a>
+<a href="https://github.com/snmustafa/fileknife/releases"><img src="https://img.shields.io/github/downloads/snmustafa/fileknife/total?style=flat-square&color=blue" alt="Downloads" /></a>
+<a href="https://github.com/snmustafa/fileknife/stargazers"><img src="https://img.shields.io/github/stars/snmustafa/fileknife?style=flat-square&color=yellow" alt="Stars" /></a>
+<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows 10 | 11" />
+<img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
+<a href="LICENSE"><img src="https://img.shields.io/github/license/snmustafa/fileknife?style=flat-square&color=lightgrey" alt="License" /></a>
+<a href="https://buymeacoffee.com/snmustafa"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" /></a>
 </p>
 
 ---
