@@ -22,6 +22,11 @@ jobs:
           pip install -r requirements.txt pyinstaller pytest httpx
       - name: Tests
         run: python -m pytest tests -q
+      - name: Sign-in keys
+        env:
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+        run: |
+          python -c "import json,os; p='app/oauth.json'; d=json.load(open(p,encoding='utf-8')); d['google_client_secret']=os.environ.get('GOOGLE_CLIENT_SECRET',''); json.dump(d,open(p,'w',encoding='utf-8'),indent=2)"
       - name: Build exe
         run: pyinstaller --noconfirm fileknife.spec
       - name: Does it start? (embedded server)
