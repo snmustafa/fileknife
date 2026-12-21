@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="i18n-wait">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FileKnife</title>
+  <meta name="theme-color" content="#1b211e">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon-256.png" type="image/png">
+  <link rel="preload" href="/static/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/static/fonts/inter-600.woff" as="font" type="font/woff" crossorigin>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+  <link rel="stylesheet" href="/static/app.css?v={{V}}">
+  <style>.i18n-wait body{visibility:hidden}</style>
+</head>
+<body>
+  <aside class="side" id="side">
+    <a class="brand" href="#/">
+      <img class="logo" src="/static/icon-256.png" alt="">
+      <span class="bt">FileKnife<small>Dosya dönüştür &amp; düzenle</small></span>
+    </a>
+    <nav id="sideNav"></nav>
+    <div class="side-foot">
+      <div id="acct"></div>
+      <button class="theme-sw" id="themeSw" type="button"><span id="themeIco"></span><span id="themeTxt">Koyu tema</span><span class="sw"><i></i></span></button>
+    </div>
+  </aside>
+  <header class="top">
+    <button class="ibtn menu-btn" id="menuBtn" title="Menü"></button>
+    <div class="search">
+      <span id="sIcon"></span>
+      <input id="q" type="text" placeholder="Araç ara: pdf birleştir, webp png, kdv, xml json…" autocomplete="off" spellcheck="false">
+      <kbd>Ctrl K</kbd>
+      <div class="sres hidden" id="sres"></div>
+    </div>
+    <div class="tb-actions">
+      <button class="ibtn lang-btn" id="langBtn" title="Dil / Language" data-noi18n></button>
+      <button class="ibtn" id="histBtn" title="İşlem geçmişi"></button>
+      <button class="ibtn" id="themeBtn" title="Tema değiştir"></button>
+    </div>
+  </header>
+  <main><div class="wrap" id="view"></div></main>
+  <div class="toasts" id="toasts"></div>
+  <input type="file" id="hiddenFile" multiple class="hidden">
+  <script src="/static/i18n.js?v={{V}}"></script>
+  <script src="/static/icons.js?v={{V}}"></script>
+  <script src="/static/widgets.js?v={{V}}"></script>
+  <script src="/static/app.js?v={{V}}"></script>
+</body>
+</html>

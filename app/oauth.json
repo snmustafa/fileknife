@@ -1,0 +1,6 @@
+{
+  "_bilgi": "Giriş için uygulama kimlikleri. Nasıl alınacağı README.md > 'Google ve GitHub ile giriş' bölümünde. data/oauth.json dosyası varsa bu dosyanın yerine o kullanılır.",
+  "github_client_id": "",
+  "google_client_id": "",
+  "google_client_secret": ""
+}
